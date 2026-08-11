@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
   
   try {
     // 3. Fetch data from external service and cache for 5 minutes
-    const res = await fetch(targetUrl, { next: { revalidate: 300 } } as any);
+    const res = await fetch(targetUrl, { next: { revalidate: 300 } });
     if (!res.ok) {
       return NextResponse.json({ error: 'City Not Found' }, { status: res.status });
     }
